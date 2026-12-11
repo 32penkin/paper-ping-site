@@ -26,23 +26,57 @@
     <h2>Dokumenty i prywatność</h2>
     <details>
       <summary>Gdzie są przechowywane moje zdjęcia, PDF-y i przypomnienia?</summary>
-      <p>Tylko na Twoim telefonie, w PaperPing. Tekst jest rozpoznawany na urządzeniu, Twoje dokumenty nigdy nie opuszczają telefonu i nie mamy do nich dostępu (anonimowe statystyki użycia wysyłamy tylko za Twoją zgodą). Na iPhonie, jeśli włączona jest kopia iCloud, dane aplikacji mogą być częścią tej zaszyfrowanej kopii na Twoim koncie Apple. Na Androidzie nie ma ich w kopii zapasowej Google. Szczegóły: <a href="../../privacy/pl/">polityka prywatności</a>.</p>
+      <p>Na Twoim telefonie, w PaperPing, oraz w Twojej kopii zapasowej na naszym serwerze — najpierw szyfrowanej na telefonie, więc nie możemy jej odczytać. Tekst jest rozpoznawany na urządzeniu. Anonimowe statystyki użycia wysyłamy tylko za Twoją zgodą. Na iPhonie, jeśli włączona jest kopia iCloud, dane aplikacji mogą być częścią tej zaszyfrowanej kopii na Twoim koncie Apple. Na Androidzie nie ma ich w kopii zapasowej Google. Szczegóły: <a href="../../privacy/pl/">polityka prywatności</a>.</p>
     </details>
     <details>
       <summary>Czy potrzebuję konta?</summary>
-      <p>Nie. Nie ma logowania, a na naszych serwerach nie przechowujemy żadnej kopii Twoich danych.</p>
+      <p>Tak: PaperPing prosi o zalogowanie się przez Google, jednorazowym kodem wysłanym na Twój e-mail albo, na iPhonie, przez Apple. Z kontem związana jest szyfrowana kopia zapasowa, która przenosi przypomnienia i ich oryginały na nowy telefon. Wylogowanie niczego nie usuwa z telefonu.</p>
     </details>
     <details>
       <summary>Czy mogę przenieść przypomnienia na nowy telefon?</summary>
-      <p>Jeszcze nie: w tej wersji nie ma eksportu ani synchronizacji. Z iPhone’a na iPhone’a: kopia iCloud (albo szyfrowana kopia z komputera) przywrócona na nowym telefonie może przenieść dane aplikacji. Na Androidzie danych aplikacji nie ma w kopii zapasowej Google — nowy telefon zaczyna od zera.</p>
+      <p>Tak, dzięki kopii zapasowej, która działa od zalogowania: zob. <i>Jak przenieść się na nowy telefon?</i> niżej. Działa między iPhone’em a Androidem w obie strony (przy logowaniu przez Apple zob. <i>Dlaczego na Androidzie nie ma logowania przez Apple?</i>). (Na Androidzie danych aplikacji nie ma w kopii zapasowej Google; na iPhonie może je przenieść też kopia iCloud, ale własna kopia PaperPing działa zawsze.)</p>
     </details>
     <details>
       <summary>Jak usunąć wszystko?</summary>
-      <p><b>Ustawienia → Usuń wszystkie dane</b> usuwa wszystkie przypomnienia, zdjęcia, PDF-y, teksty i ustawienia oraz anuluje zaplanowane powiadomienia. Odinstalowanie aplikacji też wszystko usuwa. O anonimowych statystykach po naszej stronie: <a href="../../delete-data/pl/">Usuwanie danych</a>.</p>
+      <p><b>Ustawienia → Usuń wszystkie dane</b> usuwa wszystkie przypomnienia, zdjęcia, PDF-y, teksty i ustawienia oraz anuluje zaplanowane powiadomienia. Odinstalowanie aplikacji też wszystko usuwa. Nie usuwa to kopii zapasowej z naszego serwera — robi to <b>Ustawienia → Kopia zapasowa → Usuń kopię</b> albo <b>Ustawienia → Konto → Usuń konto</b>. Więcej: <a href="../../delete-data/pl/">Usuwanie danych</a>.</p>
     </details>
     <details>
       <summary>Czy mogę zablokować aplikację?</summary>
       <p>Tak: <b>Ustawienia → Prywatność i bezpieczeństwo → Blokada Face ID, odciskiem palca lub kodem</b>.</p>
+    </details>
+
+    <h2>Konto i kopia zapasowa</h2>
+    <details>
+      <summary>Jak przenieść się na nowy telefon?</summary>
+      <p>Na starym telefonie zaloguj się (<b>Ustawienia → Konto</b>) i poczekaj, aż kopia się zapisze. Na nowym zainstaluj PaperPing i zaloguj się <b>tak samo</b> jak na starym — tym samym kontem Apple lub Google albo tym samym adresem e-mail (Apple tylko na iPhonie). Gdy aplikacja znajdzie kopię, wpisz klucz odzyskiwania. Najpierw wracają przypomnienia, zdjęcia i PDF-y dochodzą, gdy aplikacja jest otwarta. Działa też z iPhone’a na Androida i odwrotnie. Od tej chwili kopię prowadzi nowy telefon; jeśli znów otworzysz stary, pokaże, że kopia jest na innym telefonie, i zaproponuje <b>Ustaw ten telefon jako główny</b>.</p>
+    </details>
+    <details>
+      <summary>Po co klucz odzyskiwania, skoro loguję się przez Apple, Google lub e-mail?</summary>
+      <p>Logowanie tylko potwierdza, że kopia jest Twoja. Sama kopia jest szyfrowana na telefonie, a otwiera ją klucz odzyskiwania. Nigdy go nie otrzymujemy — dlatego nie możemy czytać Twoich dokumentów i nikt nie dostanie się do kopii tylko dlatego, że włamie się na Twoje konto Apple, Google lub pocztę albo na nasz serwer.</p>
+    </details>
+    <details>
+      <summary>Dlaczego ekran logowania Google pokazuje „Reverse Steps” albo „…supabase.co”?</summary>
+      <p>PaperPing dzieli usługę logowania z Reverse Steps, inną aplikacją little help labs, więc ekran Google może pokazać tę nazwę albo adres usługi zamiast PaperPing. To właściwy ekran: logujesz się do PaperPing, a Reverse Steps nie widzi Twoich danych z PaperPing. Jeśli używasz obu aplikacji z tym samym kontem, to jedno logowanie dla obu. Okno logowania Apple na iPhonie pokazuje PaperPing.</p>
+    </details>
+    <details>
+      <summary>Kim jest „little help labs”?</summary>
+      <p>To studio, które tworzy PaperPing (i Reverse Steps). E-mail z kodem logowania przychodzi od „little help labs”, z tematem „Twój kod PaperPing” (albo „Your PaperPing code” lub „Ваш код PaperPing”). Kod (i przycisk w e-mailu, dotknięty na telefonie z PaperPing) loguje Cię do PaperPing. Nic więcej nie trzeba: nie ma hasła, a pierwsze logowanie tworzy konto. Nie ma e-maila po minucie? Sprawdź spam albo po minucie dotknij <b>Wyślij nowy kod</b>.</p>
+    </details>
+    <details>
+      <summary>Dlaczego na Androidzie nie ma logowania przez Apple?</summary>
+      <p>Na Androidzie logowanie Apple przechodziłoby przez naszą wspólną usługę logowania i pokazywało nazwę innej aplikacji, dlatego PaperPing oferuje tam Google i kod wysłany na Twój e-mail. Przeniesienie z iPhone’a na Androida kopii zrobionej z logowaniem przez Apple działa, jeśli Apple ID udostępnił Twój prawdziwy adres e-mail, a na Androidzie logujesz się kontem Google albo kodem z e-maila na ten sam adres. Jeśli używasz „Ukryj mój e-mail”, przywróć tę kopię na iPhonie. Aby usunąć takie konto bez iPhone’a, skorzystaj ze strony <a href="../../delete-data/pl/">Usuwanie danych</a>.</p>
+    </details>
+    <details>
+      <summary>Co jeśli zgubię klucz odzyskiwania?</summary>
+      <p>Dopóki masz telefon z kopią, nic nie ginie: utwórz nowy w <b>Ustawienia → Kopia zapasowa → Nowy klucz odzyskiwania</b> i zapisz go (najlepiej w menedżerze haseł). Jeśli stracisz i telefon, i klucz, nikt — także my — nie otworzy kopii; możesz zacząć nową kopię, która zastąpi starą.</p>
+    </details>
+    <details>
+      <summary>Ile mogę zapisać w kopii?</summary>
+      <p>Do 50 MB na konto w czasie bety, bezpłatnie. Zdjęcia stron są przed zaszyfrowaniem zmniejszane, więc strona zajmuje kilkaset KB; PDF-y idą bez zmian. Gdy miejsce się skończy, przypomnienia nadal trafiają do kopii, a nowe zdjęcia i PDF-y czekają, aż zrobi się miejsce.</p>
+    </details>
+    <details>
+      <summary>Czy „Usuń wszystkie dane” usuwa kopię zapasową?</summary>
+      <p>Nie — usuwa to, co jest na telefonie, więc kopię można dalej przywrócić. Kopię usuwa <b>Ustawienia → Kopia zapasowa → Usuń kopię</b>; <b>Ustawienia → Konto → Usuń konto</b> usuwa kopię i konto. Szczegóły: <a href="../../delete-data/pl/">Usuwanie danych</a>.</p>
     </details>
 
     <h2>Dodawanie</h2>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Polityka prywatności — PaperPing</title>
-  <meta name="description" content="Co PaperPing przechowuje na telefonie, co niewielkiego wysyła do nas, jak długo to trzymamy i jakie masz prawa.">
+  <meta name="description" content="Co PaperPing przechowuje na telefonie, co trafia do nas — logowanie i szyfrowana kopia zapasowa, której nie możemy odczytać —, jak długo to trzymamy i jakie masz prawa.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="../../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../../assets/site.css">
@@ -21,14 +21,15 @@
 
   <main class="wrap narrow doc">
     <h1>Polityka prywatności</h1>
-    <p class="updated">Ostatnia aktualizacja: 30 października 2026</p>
+    <p class="updated">Ostatnia aktualizacja: 11 grudnia 2026</p>
 
     <div class="summary">
       <strong>W skrócie</strong>
       <ul>
-        <li>Zdjęcia, PDF-y, zrzuty ekranu, teksty i przypomnienia zostają na Twoim telefonie. Tekst jest rozpoznawany na urządzeniu. Nigdy ich nie widzimy.</li>
-        <li>Nie ma konta. Nie znamy Twojego imienia, e-maila ani numeru telefonu.</li>
+        <li>Zdjęcia, PDF-y, zrzuty ekranu, teksty i przypomnienia są przechowywane na Twoim telefonie, a tekst jest rozpoznawany na urządzeniu. Trafiają też do Twojej kopii zapasowej, szyfrowanej na telefonie przed wysłaniem kluczem, który masz tylko Ty — nie możemy jej odczytać.</li>
+        <li>PaperPing prosi o zalogowanie się przez Google, jednorazowym kodem wysłanym na Twój e-mail albo, na iPhonie, przez Apple. Dostajemy Twój adres e-mail i identyfikator konta (przy Google także imię i nazwisko). Nie pytamy o numer telefonu.</li>
         <li>Tylko jeśli się na to zgodzisz, aplikacja wysyła nam anonimowe statystyki użycia (z jakich funkcji korzystano — nigdy treść dokumentów). Aplikacja pyta raz; odpowiedź możesz zmienić w Ustawieniach. Usuwamy je po 180 dniach.</li>
+        <li>Nie łączymy statystyk użycia z Twoim kontem: nigdy nie zawierają identyfikatora konta ani e-maila, a przypomnienia mają inne identyfikatory w statystykach i w kopii zapasowej.</li>
         <li>Jeśli wyślesz opinię, dostajemy wiadomość, którą napiszesz.</li>
         <li>Bez reklam, bez śledzenia, bez sprzedawania danych.</li>
       </ul>
@@ -44,16 +45,37 @@
       <li>rozpoznany z nich tekst (rozpoznawanie działa na urządzeniu, wbudowanymi narzędziami telefonu — Apple Vision na iPhonie, ML Kit na Androidzie);</li>
       <li>przypomnienia: tytuły, daty, kwoty, numery, notatki, listy oraz Twoje ustawienia.</li>
     </ul>
-    <p>Nie mamy dostępu do tych danych i żadne z nich nie są wysyłane ani do nas, ani nikomu innemu. PaperPing nie pobiera stron internetowych z udostępnionych linków — korzysta tylko z tekstu, który przyszedł razem z linkiem.</p>
-    <p>Możesz je usunąć w każdej chwili: usuń przypomnienie, użyj <b>Ustawienia → Usuń wszystkie dane</b> albo odinstaluj aplikację. Odinstalowanie usuwa dane z telefonu. Nie przechowujemy żadnej kopii na naszych serwerach. <b>Kopie zapasowe.</b> Na iPhonie, jeśli włączona jest kopia iCloud (albo szyfrowana kopia na komputerze), iOS może dołączyć dane PaperPing do tej zaszyfrowanej kopii, którą Apple przechowuje na Twoim koncie (albo która zostaje na komputerze); nie mamy do niej dostępu, a usunięcie danych w aplikacji nie zmienia wcześniejszych kopii — zarządzasz nimi w ustawieniach telefonu. Na Androidzie przypomnienia i dokumenty PaperPing nie wchodzą do kopii zapasowej Google ani do przenoszenia danych na nowy telefon.</p>
+    <p>Poza szyfrowaną kopią zapasową (punkt 3), której nie możemy odczytać, żadne z tych danych nie są wysyłane ani do nas, ani nikomu innemu i nie mamy do nich dostępu. PaperPing nie pobiera stron internetowych z udostępnionych linków — korzysta tylko z tekstu, który przyszedł razem z linkiem.</p>
+    <p>Możesz je usunąć w każdej chwili: usuń przypomnienie, użyj <b>Ustawienia → Usuń wszystkie dane</b> albo odinstaluj aplikację. Odinstalowanie usuwa dane z telefonu. Usunięcie danych na telefonie nie usuwa Twojej kopii zapasowej PaperPing na naszym serwerze (punkt 3). <b>Kopie zapasowe telefonu.</b> Na iPhonie, jeśli włączona jest kopia iCloud (albo szyfrowana kopia na komputerze), iOS może dołączyć dane PaperPing do tej zaszyfrowanej kopii, którą Apple przechowuje na Twoim koncie (albo która zostaje na komputerze); nie mamy do niej dostępu, a usunięcie danych w aplikacji nie zmienia wcześniejszych kopii — zarządzasz nimi w ustawieniach telefonu. Na Androidzie przypomnienia i dokumenty PaperPing nie wchodzą do kopii zapasowej Google ani do przenoszenia danych na nowy telefon.</p>
 
-    <h2>3. Co aplikacja wysyła do nas</h2>
+    <h2>3. Konto i szyfrowana kopia zapasowa</h2>
+    <p>Przed rozpoczęciem PaperPing prosi o zalogowanie się: przez Google, jednorazowym kodem wysłanym na Twój e-mail, a na iPhonie także przez Apple (na Androidzie logowania przez Apple nie ma). Hasła nie ma. Z kontem związana jest Twoja szyfrowana kopia zapasowa, dzięki której odzyskasz przypomnienia i ich oryginały na nowym telefonie. Wylogowanie niczego nie usuwa z telefonu.</p>
+
+    <h3>Logowanie przez Apple, Google lub kodem z e-maila</h3>
+    <p>Gdy się logujesz, nasza usługa logowania (Supabase Auth, prowadzona dla nas przez Supabase) otrzymuje:</p>
+    <ul>
+      <li>identyfikator konta nadany przez Apple lub Google oraz Twój adres e-mail. W Apple możesz wybrać „Ukryj mój e-mail” — wtedy dostajemy losowy adres przekierowujący od Apple. Nie prosimy Apple o Twoje imię;</li>
+      <li>przy kodzie z e-maila — adres, który wpisujesz. Usługa logowania wysyła na niego jednorazowy kod i link do logowania, ważne do godziny; pierwsze logowanie tworzy konto;</li>
+      <li>przy Google — Google przesyła też Twoje imię i nazwisko oraz link do zdjęcia profilowego. Są zapisane w rekordzie logowania; nie korzystamy z nich;</li>
+      <li>przy Apple — token, który pozwala nam unieważnić „Zaloguj się przez Apple” dla PaperPing, gdy usuniesz konto (wymaga tego Apple);</li>
+      <li>dane techniczne logowań — czas i adres IP — w dziennikach bezpieczeństwa usługi logowania.</li>
+    </ul>
+    <p>Logowanie jest wspólne dla aplikacji little help labs: PaperPing korzysta z tej samej usługi logowania co Reverse Steps. Jeśli używasz Reverse Steps z tym samym kontem Apple lub Google, jest to ten sam rekord logowania (usługa może też połączyć logowania z tym samym adresem e-mail). Każda aplikacja przechowuje swoje dane osobno i nie może czytać danych drugiej. Usunięcie konta PaperPing usuwa dane PaperPing i rekord logowania, chyba że korzysta z niego jeszcze inna aplikacja little help labs; usunięcie konta w Reverse Steps zostawia rekord logowania, dopóki używa go PaperPing, więc Twoja kopia PaperPing zostaje. Ponieważ usługa logowania jest wspólna, ekran logowania Google może pokazać nazwę Reverse Steps albo adres usługi (xlvdjqethsxxpwlqmhxk.supabase.co) zamiast PaperPing. Okno logowania Apple na iPhonie pokazuje PaperPing.</p>
+
+    <h3>Szyfrowana kopia zapasowa</h3>
+    <p>Kopia włącza się po zalogowaniu. Możesz ją w każdej chwili usunąć w <b>Ustawienia → Kopia zapasowa → Usuń kopię</b> — wtedy wyłącza się też na tym telefonie, a konto zostaje. Gdy kopia jest włączona, aplikacja kopiuje na nasz serwer przypomnienia, ich źródła (zdjęcia, PDF-y, teksty, linki i rozpoznany tekst) oraz ustawienia przypomnień. Wszystko jest szyfrowane <b>na Twoim telefonie</b> przed wysłaniem (AES-256-GCM, losowym kluczem danych utworzonym na telefonie). Aby zmieścić się w limicie miejsca, zdjęcia stron są przed szyfrowaniem zmniejszane do najwyżej 2000 pikseli na dłuższym boku; oryginały na telefonie się nie zmieniają. Miniatury, zaplanowane powiadomienia, blokada aplikacji, Twoja decyzja o statystykach i anonimowy identyfikator nie trafiają do kopii.</p>
+    <p>Klucz danych jest przechowywany na telefonie oraz — zaszyfrowany Twoim <b>kluczem odzyskiwania</b> — na naszym serwerze. Klucz odzyskiwania to 32 znaki, które aplikacja pokazuje po zapisaniu pierwszego przypomnienia; ma go tylko Ty. Nigdy go nie otrzymujemy, więc nie możemy otworzyć Twojej kopii — nie może tego też Supabase ani nikt, kto dostanie się do naszego serwera. <b>Jeśli stracisz i telefon, i klucz odzyskiwania, nikt, także my, nie przywróci kopii.</b></p>
+    <p>Co widzimy: e-mail i sposób logowania konta; to, że kopia istnieje, kiedy została zrobiona i ostatnio użyta; dla każdego zaszyfrowanego rekordu — jego rodzaj (przypomnienie, źródło, ustawienia), identyfikator, który <b>nie</b> jest identyfikatorem przypomnienia na Twoim telefonie (powstaje z Twojego klucza danych), dokładny rozmiar, numer wersji oraz czas każdej zmiany i usunięcia — widzimy więc, <i>kiedy</i> przypomnienia są dodawane, zmieniane lub usuwane, ale nie które ani co zawierają; dokładny rozmiar każdego zaszyfrowanego pliku, zbliżony do rozmiaru oryginału (więc powszechnie znany publiczny dokument dałoby się teoretycznie rozpoznać po rozmiarze); łączne zajęte miejsce (do 50 MB na konto); losowy identyfikator telefonu, który obecnie zapisuje kopię. Jak każde żądanie do naszego serwera, żądania kopii są zapisywane z adresem IP i identyfikatorem konta w dziennikach żądań naszego dostawcy bazy danych (Supabase), przechowywanych krótko; używamy ich wyłącznie do obsługi usługi. Nie widzimy żadnej treści — tytułów, dat, kwot, tekstów, obrazów ani nazw plików.</p>
+    <p>Podstawa prawna: świadczenie usługi, o którą prosisz (art. 6 ust. 1 lit. b RODO). Okres przechowywania: dopóki masz konto. Kopia nieużywana przez <b>24 miesiące</b> jest usuwana automatycznie. Gdy usuniesz kopię lub konto, dane znikają z naszej bazy od razu, a zaszyfrowane pliki — w ciągu doby; nasz plan serwera nie tworzy kopii zapasowych bazy, więc usunięte dane nie zostają w kopiach zapasowych.</p>
+    <p>Statystyki użycia są oddzielne: zdarzenia nigdy nie zawierają identyfikatora konta ani e-maila, przypomnienia są identyfikowane inaczej w zdarzeniach i w kopii, a kopia zapasowa nie zawiera anonimowego identyfikatora. Nie łączymy statystyk z kontami. Ściśle mówiąc: ktoś z pełnym dostępem do bazy mógłby próbować dopasować czas zdarzeń logowania lub kopii do czasu aktywności konta albo adresy IP z dzienników dostawcy; my tego nie robimy.</p>
+
+    <h2>4. Co aplikacja wysyła do nas</h2>
     <h3>Anonimowe statystyki użycia</h3>
     <p>Żeby sprawdzić, czy PaperPing działa — na przykład ile osób zapisuje drugie przypomnienie, ile trwa potwierdzanie, jak często trzeba zmieniać proponowaną datę — aplikacja wysyła krótkie zdarzenia. Zdarzenie zawiera tylko:</p>
     <ul>
       <li>nazwę zdarzenia (np. „przypomnienie zapisane”, „źródło dodane”, „zrobione”);</li>
       <li>liczby, wartości tak/nie i stałe kategorie (np. rodzaj źródła — zdjęcie, PDF, tekst lub link; ile sekund trwało potwierdzanie; czy proponowana data została zachowana; rozpoznany język tekstu: angielski, polski, rosyjski lub nieznany);</li>
-      <li>losowy identyfikator przypomnienia, żeby „zapisane” i „zrobione” liczyć dla tego samego przypomnienia;</li>
+      <li>identyfikator przypomnienia, który aplikacja wylicza na Twoim telefonie z losowym kluczem tej instalacji, żeby „zapisane” i „zrobione” liczyć dla tego samego przypomnienia; nie jest to identyfikator przypomnienia na telefonie ani w kopii zapasowej i zmienia się po zresetowaniu anonimowego identyfikatora;</li>
       <li>losowy identyfikator instalacji („anonimowy identyfikator”, zapisywany na telefonie dopiero po Twojej zgodzie na statystyki), identyfikator sesji, czas, wersję aplikacji, platformę (iOS lub Android) i język interfejsu.</li>
     </ul>
     <p>Zdarzenia <b>nigdy</b> nie zawierają Twoich tekstów, rozpoznanego tekstu, zdjęć, tytułów, notatek, kwot, walut, dat z dokumentów, numerów kont ani tytułów przelewów, linków ani nazw plików. Nasz serwer przyjmuje tylko ustaloną listę zdarzeń i wartości, a resztę odrzuca.</p>
@@ -66,45 +88,47 @@
     <p>Podstawa prawna: nasz prawnie uzasadniony interes w odpowiedzi i ulepszaniu aplikacji (art. 6 ust. 1 lit. f RODO). Okres przechowywania: tak długo, jak to potrzebne do obsługi wiadomości, nie dłużej niż 24 miesiące — starsze wiadomości są usuwane automatycznie.</p>
 
     <h3>Adresy IP</h3>
-    <p>Jak przy każdym połączeniu z internetem, wysyłanie zdarzeń lub opinii ujawnia naszemu serwerowi adres IP urządzenia. Używamy go wyłącznie do ochrony usługi przed nadużyciami (ograniczenie liczby żądań z jednego adresu). Jest przechowywany w krótkotrwałym liczniku usuwanym w ciągu 2 dni i nie jest zapisywany razem ze zdarzeniami.</p>
+    <p>Jak przy każdym połączeniu z internetem, wysyłanie zdarzeń lub opinii ujawnia naszemu serwerowi adres IP urządzenia. Używamy go wyłącznie do ochrony usługi przed nadużyciami (ograniczenie liczby żądań z jednego adresu). Jest przechowywany w krótkotrwałym liczniku usuwanym w ciągu 2 dni i nie jest zapisywany razem ze zdarzeniami. Nasz dostawca bazy danych (Supabase) również krótko zapisuje adresy IP w dziennikach żądań; nie łączymy ich ze zdarzeniami.</p>
 
-    <h2>4. Kto przetwarza dane w naszym imieniu</h2>
+    <h2>5. Kto przetwarza dane w naszym imieniu</h2>
     <table>
       <tr><th>Dostawca</th><th>W jakim celu</th><th>Gdzie</th></tr>
-      <tr><td>Supabase, Inc.</td><td>Baza danych ze statystykami użycia i opiniami</td><td>serwery w UE (Frankfurt, Niemcy)</td></tr>
+      <tr><td>Supabase, Inc.</td><td>Logowanie, szyfrowane kopie zapasowe, statystyki użycia i opinie</td><td>serwery w UE</td></tr>
       <tr><td>GitHub, Inc.</td><td>Hosting tej strony (GitHub Pages)</td><td>USA / globalnie</td></tr>
-      <tr><td>Google LLC (Gmail)</td><td>Nasza skrzynka e-mail, jeśli do nas piszesz</td><td>UE / USA</td></tr>
+      <tr><td>Google LLC (Gmail)</td><td>Nasza skrzynka e-mail, jeśli do nas piszesz; wysyłka e-maili z kodami logowania</td><td>UE / USA</td></tr>
     </table>
     <p>Ci dostawcy przetwarzają dane wyłącznie w naszym imieniu. Jeśli dane mogą trafić poza Europejski Obszar Gospodarczy, podstawą są ramy ochrony danych UE–USA (Data Privacy Framework) albo standardowe klauzule umowne Komisji Europejskiej w umowach powierzenia dostawców.</p>
-    <p>Ta strona nie używa plików cookie, analityki ani zewnętrznych czcionek i skryptów. GitHub może zapisywać dane techniczne, takie jak adresy IP, żeby dostarczać i zabezpieczać strony. Apple i Google przetwarzają dane o pobraniach i aktualizacjach aplikacji zgodnie z własnymi politykami prywatności; nie otrzymujemy od nich danych osobowych.</p>
+    <p>Ta strona nie używa plików cookie, analityki ani zewnętrznych czcionek i skryptów. GitHub może zapisywać dane techniczne, takie jak adresy IP, żeby dostarczać i zabezpieczać strony. Apple i Google przetwarzają dane o pobraniach i aktualizacjach aplikacji zgodnie z własnymi politykami prywatności; nie otrzymujemy od nich danych osobowych. Jeśli logujesz się przez Apple lub Google, potwierdzają nam Twoją tożsamość zgodnie z własnymi politykami prywatności i wiedzą, że zalogowałeś się do aplikacji little help labs.</p>
 
-    <h2>5. Czego nie robimy</h2>
+    <h2>6. Czego nie robimy</h2>
     <ul>
       <li>Bez reklam, bez identyfikatorów reklamowych, bez śledzenia w innych aplikacjach i na stronach.</li>
       <li>Nie sprzedajemy danych i nie udostępniamy ich w celach marketingowych.</li>
       <li>Bez profilowania i bez zautomatyzowanych decyzji dotyczących Ciebie.</li>
+      <li>Nigdy nie łączymy statystyk użycia z Twoim kontem i nigdy nie czytamy Twojej kopii zapasowej — nie możemy.</li>
       <li>Nie próbujemy ustalić, kto stoi za anonimowym identyfikatorem, i nie łączymy opinii ze statystykami, żeby kogokolwiek zidentyfikować — chyba że po to, by na Twoją prośbę usunąć dane.</li>
     </ul>
 
-    <h2>6. Uprawnienia</h2>
+    <h2>7. Uprawnienia</h2>
     <table>
       <tr><th>Uprawnienie</th><th>Po co</th></tr>
-      <tr><td>Aparat</td><td>Tylko gdy zdecydujesz się sfotografować list. Zdjęcie zostaje na telefonie.</td></tr>
+      <tr><td>Aparat</td><td>Tylko gdy zdecydujesz się sfotografować list. Zdjęcie zostaje na telefonie, a jego zaszyfrowana kopia trafia do Twojej kopii zapasowej.</td></tr>
       <tr><td>Zdjęcia</td><td>Systemowy wybór zdjęć daje aplikacji tylko te obrazy, które wskażesz.</td></tr>
       <tr><td>Powiadomienia</td><td>Pytamy przy zapisie pierwszego przypomnienia, żeby pokazać je we właściwym czasie. Przypomnienia planuje telefon, nie serwer.</td></tr>
       <tr><td>Face ID / odcisk palca</td><td>Tylko jeśli włączysz blokadę aplikacji. Dane biometryczne nigdy nie trafiają do aplikacji.</td></tr>
     </table>
     <p>PaperPing nie korzysta z lokalizacji, kontaktów, kalendarza ani mikrofonu.</p>
 
-    <h2>7. Twoje prawa</h2>
+    <h2>8. Twoje prawa</h2>
     <p>Na podstawie RODO masz prawo dostępu do danych, ich sprostowania lub usunięcia, ograniczenia przetwarzania, sprzeciwu wobec przetwarzania oraz przenoszenia danych. Napisz na <a href="mailto:penkin.yauhen@gmail.com">penkin.yauhen@gmail.com</a> — odpowiemy w ciągu miesiąca.</p>
     <p>Statystyki są dla nas anonimowe, więc Twoje zdarzenia znajdziemy tylko wtedy, gdy podasz anonimowy identyfikator widoczny w <b>Ustawienia → O aplikacji → Anonimowy identyfikator</b> (stuknij „Kopiuj” albo dołącz go do opinii). Identyfikator istnieje tylko przy włączonych statystykach: jeśli je wyłączyłeś lub nigdy się na nie nie zgodziłeś, na telefonie nie ma identyfikatora, a na naszym serwerze nie ma Twoich statystyk — poza zdarzeniami wysłanymi przed wyłączeniem. Jeśli chcesz, abyśmy usunęli je szybciej, skopiuj identyfikator przed wyłączeniem statystyk. Bez niego nie wiemy, które zdarzenia są Twoje — zostaną wtedy usunięte automatycznie po 180 dniach. Na iPhonie anonimowy identyfikator może przetrwać ponowną instalację aplikacji; <b>Ustawienia → O aplikacji → Zresetuj anonimowy identyfikator</b> zastępuje go nowym losowym i odrzuca niewysłane statystyki; <b>Ustawienia → Usuń wszystkie dane</b> robi to samo. Zobacz też: <a href="../../delete-data/pl/">Jak usunąć swoje dane</a>.</p>
+    <p><b>Jeśli masz konto</b>, możesz w każdej chwili usunąć kopię zapasową albo całe konto w aplikacji (<b>Ustawienia → Kopia zapasowa</b> lub <b>Ustawienia → Konto</b>) lub poprosić nas o to e-mailem z adresu przypisanego do konta. Na prośbę powiemy, jakie dane konta przechowujemy (e-mail, sposób logowania, daty, liczba i rozmiar zapisanych rekordów). Treść kopii jest zaszyfrowana i nie możemy jej odczytać ani wyeksportować; aby ją odzyskać, przywróć ją w aplikacji kluczem odzyskiwania.</p>
     <p>Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl/">uodo.gov.pl</a>, lub do organu nadzorczego w swoim kraju UE.</p>
 
-    <h2>8. Dzieci</h2>
+    <h2>9. Dzieci</h2>
     <p>PaperPing jest przeznaczony dla dorosłych i nastolatków, którzy sami pilnują swoich pism i wizyt. Nie jest skierowany do dzieci poniżej 16 lat.</p>
 
-    <h2>9. Zmiany</h2>
+    <h2>10. Zmiany</h2>
     <p>Jeśli aplikacja zacznie wysyłać coś nowego, zaktualizujemy tę politykę przed wydaniem aktualizacji i zmienimy datę na górze. Wcześniejsze wersje udostępniamy na prośbę.</p>
 
     <p class="disclaimer">PaperPing wyszukuje w Twoich treściach możliwe działania i daty. Zawsze sprawdzaj ważne szczegóły w oryginale.</p>

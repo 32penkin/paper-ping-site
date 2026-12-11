@@ -26,23 +26,57 @@
     <h2>Your documents and privacy</h2>
     <details>
       <summary>Where are my photos, PDFs and reminders stored?</summary>
-      <p>Only on your phone, inside PaperPing. Text is recognised on the device, your documents never leave your phone, and we cannot see any of it (optional anonymous usage statistics are sent only if you allow them). On iPhone, if iCloud Backup is on, the app’s data can be part of that encrypted backup in your own Apple account. On Android it is not in the Google backup. Details: <a href="../privacy/">privacy policy</a>.</p>
+      <p>On your phone, inside PaperPing, and in your backup on our server — encrypted on your phone first, so we cannot read it. Text is recognised on the device. Anonymous usage statistics are sent only if you allow them. On iPhone, if iCloud Backup is on, the app’s data can be part of that encrypted backup in your own Apple account. On Android it is not in the Google backup. Details: <a href="../privacy/">privacy policy</a>.</p>
     </details>
     <details>
       <summary>Do I need an account?</summary>
-      <p>No. There is no sign-in, and we keep no copy of your data on our servers.</p>
+      <p>Yes: PaperPing asks you to sign in with Google, with a one-time code sent to your email, or with Apple on iPhone. The account carries the encrypted backup that brings your reminders and their originals to a new phone. Signing out deletes nothing on the phone.</p>
     </details>
     <details>
       <summary>Can I move my reminders to a new phone?</summary>
-      <p>Not yet: there is no export or sync in this version. iPhone to iPhone: an iCloud (or encrypted computer) backup restored on the new phone may bring the app’s data with it. On Android the app’s data is not in the Google backup — a new phone starts empty.</p>
+      <p>Yes, with the backup, which is on once you sign in: see <i>How do I move to a new phone?</i> below. It works between iPhone and Android in both directions (with Sign in with Apple, see <i>Why is there no Sign in with Apple on Android?</i>). (On Android the app’s data is not in the Google backup; on iPhone an iCloud backup may carry it too, but PaperPing’s own backup is the way that always works.)</p>
     </details>
     <details>
       <summary>How do I delete everything?</summary>
-      <p><b>Settings → Delete all data</b> removes every reminder, photo, PDF, text and setting and cancels all scheduled notifications. Uninstalling the app removes it too. About the anonymous statistics on our side: <a href="../delete-data/">Delete your data</a>.</p>
+      <p><b>Settings → Delete all data</b> removes every reminder, photo, PDF, text and setting and cancels all scheduled notifications. Uninstalling the app removes it too. It does not delete your backup on our server — <b>Settings → Backup → Delete backup</b> or <b>Settings → Account → Delete account</b> does. More: <a href="../delete-data/">Delete your data</a>.</p>
     </details>
     <details>
       <summary>Can I lock the app?</summary>
       <p>Yes: <b>Settings → Privacy and security → Lock with Face ID, fingerprint or passcode</b>.</p>
+    </details>
+
+    <h2>Account and backup</h2>
+    <details>
+      <summary>How do I move to a new phone?</summary>
+      <p>On the old phone, sign in (<b>Settings → Account</b>) and let the backup finish. On the new phone, install PaperPing and sign in <b>the same way</b> as on the old one — the same Apple or Google account, or the same email address (Apple only on iPhone). When the app finds your backup, enter your recovery key. Reminders come back first; photos and PDFs follow while the app is open. iPhone to Android and back works too. From then on the new phone keeps the backup; if you open the old phone again, it says the backup is on another phone and offers <b>Make this phone the main one</b>.</p>
+    </details>
+    <details>
+      <summary>Why do I need a recovery key if I signed in with Apple, Google or email?</summary>
+      <p>Sign-in only proves the backup is yours. The backup itself is encrypted on your phone, and the recovery key is what opens it. We never receive the key — that is why we cannot read your documents, and why nobody can get into the backup just by getting into your Apple, Google or email account or into our server.</p>
+    </details>
+    <details>
+      <summary>Why does the Google sign-in screen say “Reverse Steps” or “…supabase.co”?</summary>
+      <p>PaperPing shares its sign-in service with Reverse Steps, another little help labs app, so Google’s screen may show that name or the address of the service instead of PaperPing. It is the right screen: you sign in to PaperPing, and Reverse Steps cannot see your PaperPing data. If you use both apps with the same account, it is one sign-in for both. Apple’s sign-in sheet on iPhone shows PaperPing.</p>
+    </details>
+    <details>
+      <summary>Who is “little help labs”?</summary>
+      <p>The studio that makes PaperPing (and Reverse Steps). The email with your sign-in code comes from “little help labs”, with the subject “Your PaperPing code” (or its Polish or Russian version). The code (and the button in the email, tapped on the phone with PaperPing) signs you in to PaperPing. Nothing else is needed: no password, and the first sign-in creates your account. No email within a minute? Check spam, or tap <b>Send a new code</b> after a minute.</p>
+    </details>
+    <details>
+      <summary>Why is there no Sign in with Apple on Android?</summary>
+      <p>On Android, Apple’s sign-in would run through our shared sign-in service and show another app’s name, so PaperPing offers Google and a code sent to your email there. Moving from iPhone to Android with a backup made with Sign in with Apple works if your Apple ID shared your real email address and you sign in on Android with a Google account or an email code of the same address. If you used “Hide My Email”, restore that backup on an iPhone. To delete such an account without an iPhone, use the <a href="../delete-data/">Delete your data</a> page.</p>
+    </details>
+    <details>
+      <summary>What if I lose my recovery key?</summary>
+      <p>While you still have the phone with the backup, nothing is lost: create one in <b>Settings → Backup → New recovery key</b> and save it (a password manager is a good place). If you lose both the phone and the key, nobody — including us — can open the backup; you can start a new backup, which replaces the old one.</p>
+    </details>
+    <details>
+      <summary>How much can I back up?</summary>
+      <p>Up to 50 MB per account during the beta, free. Photos of pages are made smaller before they are encrypted, so a page takes a few hundred KB; PDFs go as they are. When the space is full, reminders are still backed up, and new photos and PDFs wait until there is room.</p>
+    </details>
+    <details>
+      <summary>Does Delete all data delete my backup?</summary>
+      <p>No — it deletes what is on the phone, so you can still restore the backup. To delete the backup, use <b>Settings → Backup → Delete backup</b>; <b>Settings → Account → Delete account</b> deletes the backup and the account. Details: <a href="../delete-data/">Delete your data</a>.</p>
     </details>
 
     <h2>Adding things</h2>

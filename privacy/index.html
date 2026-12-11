@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy — PaperPing</title>
-  <meta name="description" content="What PaperPing keeps on your phone, the little it sends to us, how long we keep it and your rights.">
+  <meta name="description" content="What PaperPing keeps on your phone, what reaches us — your sign-in and an encrypted backup we cannot read — how long we keep it and your rights.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../assets/site.css">
@@ -21,14 +21,15 @@
 
   <main class="wrap narrow doc">
     <h1>Privacy policy</h1>
-    <p class="updated">Last updated: 30 October 2026</p>
+    <p class="updated">Last updated: 11 December 2026</p>
 
     <div class="summary">
       <strong>In short</strong>
       <ul>
-        <li>Your photos, PDFs, screenshots, texts and reminders stay on your phone. Text is recognised on the device. We never see them.</li>
-        <li>There is no account. We do not know your name, email or phone number.</li>
+        <li>Your photos, PDFs, screenshots, texts and reminders are kept on your phone, and text is recognised on the device. They also go into your backup, which is encrypted on your phone before upload with a key only you hold — we cannot read it.</li>
+        <li>PaperPing asks you to sign in with Google, with a one-time code sent to your email, or with Apple on iPhone. We receive your email address and an account ID (with Google, also your name). We do not ask for your phone number.</li>
         <li>Only if you allow it, the app sends us anonymous usage statistics (which features were used, never what was in your documents). The app asks once; you can change your answer in Settings. We delete them after 180 days.</li>
+        <li>We do not link usage statistics to your account: they never contain your account ID or email, and reminders have different identifiers in the statistics and in the backup.</li>
         <li>If you send feedback, we receive the message you wrote.</li>
         <li>No ads, no tracking, no selling of data.</li>
       </ul>
@@ -44,16 +45,37 @@
       <li>text recognised from them (recognition runs on the device with the phone’s own text recognition — Apple Vision on iPhone, ML Kit on Android);</li>
       <li>reminders: titles, dates, amounts, references, notes, checklists, and your settings.</li>
     </ul>
-    <p>We have no access to this data, and none of it is sent to us or to anyone else. PaperPing does not download the web pages behind links you share; it uses only the text that came with the link.</p>
-    <p>You can delete it at any time: delete a reminder, use <b>Settings → Delete all data</b>, or uninstall the app. Uninstalling removes the data from the phone. We keep no copy on our servers. <b>Backups.</b> On iPhone, if iCloud Backup (or an encrypted backup to a computer) is turned on, iOS may include PaperPing’s data in that encrypted backup, which Apple stores under your own account (or which stays on your computer); we have no access to it, and deleting data in the app does not change backups made earlier — they are managed in your phone’s settings. On Android, PaperPing’s reminders and documents are not included in the Google backup or in a transfer to a new phone.</p>
+    <p>Apart from the encrypted backup (section 3), which we cannot read, none of it is sent to us or to anyone else, and we have no access to it. PaperPing does not download the web pages behind links you share; it uses only the text that came with the link.</p>
+    <p>You can delete it at any time: delete a reminder, use <b>Settings → Delete all data</b>, or uninstall the app. Uninstalling removes the data from the phone. Deleting data on the phone does not delete your PaperPing backup on our server (section 3). <b>Phone backups.</b> On iPhone, if iCloud Backup (or an encrypted backup to a computer) is turned on, iOS may include PaperPing’s data in that encrypted backup, which Apple stores under your own account (or which stays on your computer); we have no access to it, and deleting data in the app does not change backups made earlier — they are managed in your phone’s settings. On Android, PaperPing’s reminders and documents are not included in the Google backup or in a transfer to a new phone.</p>
 
-    <h2>3. What the app sends to us</h2>
+    <h2>3. Account and encrypted backup</h2>
+    <p>PaperPing asks you to sign in before you start: with Google, with a one-time code sent to your email, or on iPhone also with Apple (Sign in with Apple is not offered on Android). There is no password. The account carries your encrypted backup, which lets you get your reminders and their originals back on a new phone. Signing out does not delete anything on the phone.</p>
+
+    <h3>Sign-in with Apple, Google or an email code</h3>
+    <p>When you sign in, our sign-in service (Supabase Auth, run for us by Supabase) receives:</p>
+    <ul>
+      <li>an account identifier issued by Apple or Google, and your email address. With Apple you can choose “Hide My Email”; we then receive a random relay address from Apple. We do not ask Apple for your name;</li>
+      <li>with an email code, the address you type. The sign-in service emails it a one-time code and a sign-in link, valid for up to an hour; the first sign-in creates the account;</li>
+      <li>with Google, Google also sends your name and a link to your profile picture. They are kept in the sign-in record; we do not use them;</li>
+      <li>with Apple, a token that lets us revoke “Sign in with Apple” for PaperPing when you delete your account (Apple requires this);</li>
+      <li>technical data of sign-ins — time and IP address — in the security logs of the sign-in service.</li>
+    </ul>
+    <p>Sign-in is shared by the apps of little help labs: PaperPing uses the same sign-in service as Reverse Steps. If you use Reverse Steps with the same Apple or Google account, it is the same sign-in record (the service may also link sign-ins that use the same email address). Each app keeps its data separately and cannot read the other app’s data. Deleting your PaperPing account deletes PaperPing’s data and also the sign-in record, unless another little help labs app still uses it; deleting your account in Reverse Steps keeps the sign-in record while PaperPing uses it, so your PaperPing backup stays. Because the sign-in service is shared, the Google sign-in screen may show the name Reverse Steps or the address of the service (xlvdjqethsxxpwlqmhxk.supabase.co) instead of PaperPing. Apple’s sign-in sheet on iPhone shows PaperPing.</p>
+
+    <h3>Encrypted backup</h3>
+    <p>The backup turns on when you sign in. You can delete it at any time in <b>Settings → Backup → Delete backup</b>, which also turns it off on this phone; your account stays. While the backup is on, the app copies your reminders, their sources (photos, PDFs, texts, links and recognised text) and your reminder settings to our server. Everything is encrypted <b>on your phone</b> before it is sent (AES-256-GCM, with a random data key created on the phone). To fit the space limit, photos of pages are reduced to at most 2000 pixels on the long side before encryption; the originals on your phone stay as they are. Previews, scheduled notifications, the app lock, your statistics choice and the anonymous ID are not backed up.</p>
+    <p>The data key is kept on your phone and, encrypted with your <b>recovery key</b>, on our server. The recovery key is 32 characters that the app shows you once you have saved a reminder; only you hold it. We never receive it, so we cannot open your backup — neither can Supabase or anyone who gets into our server. <b>If you lose both your phone and your recovery key, nobody, including us, can restore the backup.</b></p>
+    <p>What we can see: the email and sign-in method of the account; that a backup exists, when it was made and last used; for every encrypted record — its kind (reminder, source, settings), an identifier that is <b>not</b> the reminder’s identifier on your phone (it is derived from your data key), its exact size, a revision number and the time of every change and deletion, so we can see <i>when</i> reminders are added, changed or deleted, but not which or what; the exact size of every encrypted file, which is close to the size of the original (so a widely known public document could in theory be recognised by its size); the total space used (up to 50 MB per account); a random identifier of the phone that currently writes the backup. Like every request to our server, backup requests are recorded with your IP address and account ID in the request logs of our database provider (Supabase), which are kept for a short time; we do not use them for anything but operating the service. We cannot see any content — no titles, dates, amounts, texts, images or file names.</p>
+    <p>Legal basis: providing the service you asked for (Art. 6(1)(b) GDPR). Retention: as long as you keep the account. A backup with no activity for <b>24 months</b> is deleted automatically. When you delete the backup or the account, the data is removed from our database at once and the encrypted files within a day; our server plan makes no database backups, so deleted data does not live on in backups.</p>
+    <p>Usage statistics stay separate: events never contain your account ID or email, reminders are identified differently in events and in the backup, and the backup does not contain the anonymous ID. We do not combine statistics with accounts. To be precise: someone with full access to the database could try to match the times of sign-in or backup events with the times of account activity, or IP addresses in the provider’s logs; we do not do this.</p>
+
+    <h2>4. What the app sends to us</h2>
     <h3>Anonymous usage statistics</h3>
     <p>To understand whether PaperPing works — for example, how many people save a second reminder, how long confirming takes, how often a suggested date has to be changed — the app sends short usage events. An event contains only:</p>
     <ul>
       <li>the event name (for example “reminder confirmed”, “source imported”, “item completed”);</li>
       <li>numbers, yes/no values and fixed categories (for example the kind of source — photo, PDF, text or link; how many seconds confirming took; whether the suggested date was kept; the detected language of the text as English, Polish, Russian or unknown);</li>
-      <li>a random identifier of a reminder, so that “saved” and “completed” can be counted for the same reminder;</li>
+      <li>an identifier of a reminder that the app derives on your phone with a random key of this installation, so that “saved” and “completed” can be counted for the same reminder; it is not the reminder’s identifier on your phone or in the backup and changes when the anonymous ID is reset;</li>
       <li>a random identifier of the installation (“anonymous ID”, stored on your phone only after you allow statistics), a session identifier, time, app version, platform (iOS or Android) and interface language.</li>
     </ul>
     <p>Events <b>never</b> contain your texts, recognised text, images, titles, notes, amounts, currencies, dates from your documents, reference or account numbers, links, or file names. Our server accepts only a fixed list of events and values and discards anything else.</p>
@@ -66,45 +88,47 @@
     <p>Legal basis: our legitimate interest in answering and improving the app (Art. 6(1)(f) GDPR). Retention: as long as needed to handle the message, and no longer than 24 months — older messages are deleted automatically.</p>
 
     <h3>IP addresses</h3>
-    <p>Like any internet connection, sending events or feedback reveals your device’s IP address to our server. We use it only to protect the service from abuse (limiting how many requests one address can send). It is kept in a short-lived counter that is deleted within 2 days, and it is not stored with the events.</p>
+    <p>Like any internet connection, sending events or feedback reveals your device’s IP address to our server. We use it only to protect the service from abuse (limiting how many requests one address can send). It is kept in a short-lived counter that is deleted within 2 days, and it is not stored with the events. Our database provider (Supabase) also records IP addresses in its request logs for a short time; we do not combine them with the events.</p>
 
-    <h2>4. Who processes the data for us</h2>
+    <h2>5. Who processes the data for us</h2>
     <table>
       <tr><th>Provider</th><th>What for</th><th>Where</th></tr>
-      <tr><td>Supabase, Inc.</td><td>Database that stores the usage statistics and feedback</td><td>servers in the EU (Frankfurt, Germany)</td></tr>
+      <tr><td>Supabase, Inc.</td><td>Sign-in, the encrypted backups, the usage statistics and feedback</td><td>servers in the EU</td></tr>
       <tr><td>GitHub, Inc.</td><td>Hosting of this website (GitHub Pages)</td><td>USA / global</td></tr>
-      <tr><td>Google LLC (Gmail)</td><td>Our email inbox, if you write to us</td><td>EU / USA</td></tr>
+      <tr><td>Google LLC (Gmail)</td><td>Our email inbox, if you write to us; sending the emails with sign-in codes</td><td>EU / USA</td></tr>
     </table>
     <p>These providers process data only on our behalf. Where data may be transferred outside the European Economic Area, the transfer relies on the EU–US Data Privacy Framework or the European Commission’s standard contractual clauses in the providers’ data processing terms.</p>
-    <p>This website uses no cookies, no analytics and no external fonts or scripts. GitHub may log technical data such as IP addresses to deliver and secure the pages. Apple and Google process data about app downloads and updates under their own privacy policies; we do not receive personal data from them.</p>
+    <p>This website uses no cookies, no analytics and no external fonts or scripts. GitHub may log technical data such as IP addresses to deliver and secure the pages. Apple and Google process data about app downloads and updates under their own privacy policies; we do not receive personal data from them. If you sign in with Apple or Google, they confirm your identity to us under their own privacy policies and learn that you signed in to an app of little help labs.</p>
 
-    <h2>5. What we do not do</h2>
+    <h2>6. What we do not do</h2>
     <ul>
       <li>No advertising, no advertising identifiers, no tracking across apps or websites.</li>
       <li>No selling or sharing of data for marketing.</li>
       <li>No profiling or automated decisions about you.</li>
+      <li>We never link usage statistics to your account, and we never read your backup — we cannot.</li>
       <li>We do not try to find out who is behind an anonymous ID, and we do not combine feedback with usage statistics to identify anyone, except to delete data at your own request.</li>
     </ul>
 
-    <h2>6. Permissions</h2>
+    <h2>7. Permissions</h2>
     <table>
       <tr><th>Permission</th><th>Why</th></tr>
-      <tr><td>Camera</td><td>Only when you choose to photograph a letter. The photo stays on the phone.</td></tr>
+      <tr><td>Camera</td><td>Only when you choose to photograph a letter. The photo stays on the phone, and an encrypted copy goes into your backup.</td></tr>
       <tr><td>Photos</td><td>The system picker gives the app only the pictures you choose.</td></tr>
       <tr><td>Notifications</td><td>Asked when you save your first reminder, to show it at the right time. Reminders are scheduled on the phone, not by a server.</td></tr>
       <tr><td>Face ID / fingerprint</td><td>Only if you turn on the app lock. Biometric data never reaches the app.</td></tr>
     </table>
     <p>PaperPing does not use your location, contacts, calendar or microphone.</p>
 
-    <h2>7. Your rights</h2>
+    <h2>8. Your rights</h2>
     <p>Under the GDPR you have the right to access your data, to have it corrected or deleted, to restrict its processing, to object to it, and to data portability. Write to <a href="mailto:penkin.yauhen@gmail.com">penkin.yauhen@gmail.com</a>; we reply within one month.</p>
     <p>Because the statistics are anonymous to us, we can find your events only if you give us your anonymous ID, shown in <b>Settings → About → Anonymous ID</b> (tap “Copy”, or attach it to your feedback). The ID exists only while statistics are allowed: if you have turned them off or never allowed them, there is no ID on your phone and no statistics of yours on our server, except events sent before you turned them off. To ask us to delete those sooner, copy the ID before turning statistics off. Without it we cannot tell which events are yours — they are then deleted automatically after 180 days. On iPhone the anonymous ID can survive reinstalling the app; <b>Settings → About → Reset anonymous ID</b> replaces it with a new random one and drops statistics not sent yet; <b>Settings → Delete all data</b> does the same. See also <a href="../delete-data/">How to delete your data</a>.</p>
+    <p><b>If you have an account</b>, you can delete the backup or the whole account in the app at any time (<b>Settings → Backup</b> or <b>Settings → Account</b>), or ask us by email from the address of the account. On request we tell you which account data we hold (email, sign-in method, dates, number and size of backed-up records). The content of the backup is encrypted and we cannot read or export it; to get it back, restore it in the app with your recovery key.</p>
     <p>You can also lodge a complaint with the Polish data protection authority: Prezes Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl/">uodo.gov.pl</a>, or with the authority in your EU country.</p>
 
-    <h2>8. Children</h2>
+    <h2>9. Children</h2>
     <p>PaperPing is meant for adults and teenagers managing their own letters and appointments. It is not directed at children under 16.</p>
 
-    <h2>9. Changes</h2>
+    <h2>10. Changes</h2>
     <p>If the app starts sending anything new, we will update this policy before the update is released and change the date at the top. Earlier versions are available on request.</p>
 
     <p class="disclaimer">PaperPing extracts possible actions and dates from your content. Always verify important details against the original source.</p>
